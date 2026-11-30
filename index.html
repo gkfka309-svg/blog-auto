@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog Auto</title>
+<style>
+:root{font-family:Arial,"Malgun Gothic",sans-serif;color:#172033;background:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;padding:32px}
+main{max-width:850px;margin:0 auto;background:#fff;border:1px solid #e4e9f2;border-radius:18px;padding:30px;box-shadow:0 12px 36px #1d355710}
+h1{font-size:25px;margin:0 0 8px}.sub{color:#6d7789;margin:0 0 26px;font-size:14px}
+label{display:block;font-weight:700;margin:17px 0 8px;font-size:14px}
+input,textarea,select{width:100%;border:1px solid #d9e0eb;border-radius:9px;padding:12px;font:inherit;color:#172033;background:#fff}
+textarea{min-height:105px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+button{border:0;border-radius:9px;padding:12px 17px;font-weight:700;cursor:pointer;background:#eaf0fa;color:#26334a}
+button.primary{background:#2459d3;color:white}button:disabled{opacity:.5;cursor:wait}
+.status{margin-top:18px;padding:13px;border-radius:9px;background:#f2f5fa;color:#526077;font-size:13px;white-space:pre-wrap}
+.preview{margin-top:22px;border-top:1px solid #edf0f5;padding-top:18px}
+#result{white-space:pre-wrap;line-height:1.8;font-size:14px;max-height:440px;overflow:auto}
+small{color:#778196}
+@media(max-width:650px){body{padding:12px}main{padding:20px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Blog Auto</h1>
+<p class="sub">주제와 키워드를 입력하면 블로그 원고를 만들고 PC에 저장합니다.</p>
+
+<label for="topic">포스팅 주제</label>
+<input id="topic" placeholder="예: 환절기 비염 증상과 관리 방법">
+
+<div class="row">
+  <div><label for="keyword">메인 키워드</label><input id="keyword" placeholder="예: 용인 비염"></div>
+  <div><label for="length">원고 분량</label><select id="length"><option value="1200">약 1,200자</option><option value="1800" selected>약 1,800자</option><option value="2500">약 2,500자</option></select></div>
+</div>
+
+<label for="extra">추가 요청사항</label>
+<textarea id="extra" placeholder="말투, 포함할 내용, 제외할 표현 등을 입력하세요."></textarea>
+
+<div class="actions">
+  <button class="primary" id="generate">원고 생성</button>
+  <button id="save" disabled>원고 저장</button>
+  <button id="naver">네이버 블로그 열기</button>
+</div>
+<div class="status" id="status">시작 전입니다. API 키는 프로그램 설정 파일에 직접 넣지 않고, 실행 환경 변수로 설정해야 합니다.</div>
+<section class="preview">
+  <strong>생성된 원고</strong>
+  <div id="result"><small>원고 생성 결과가 여기에 표시됩니다.</small></div>
+</section>
+</main>
+<script src="renderer.js"></script>
+</body>
+</html>
